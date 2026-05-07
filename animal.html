@@ -1,24 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Document</title>
+    <meta charset="UTF-8">
+    <title>Ejemplo Readline HTML</title>
 </head>
 <body>
-<main>
-<section>
- <h1>Animal</h1>
-<p>Coloque el nombre de su animal favorito</p>
- <-- onSubmit = envia el formulario que no se envio a un lado de la data -->
-<form autocomplete="off" onsubmit="return false;"
-<label for="nombre">Animal;</label> 
- <imput type="text" id="nombre" name="nombre"> 
- <imput type="button" value="Aceptar" onclick="animal (event)">
- </form> 
- </section>
-</main>
- 
+    <label for="nombre">¿Cuál es el nombre de tu animal favorito?</label>
+    <input type="text" id="nombre">
+    <button id="btn">Enviar</button>
+    <p id="resultado"></p>
+
+    <script>
+        document.getElementById('btn').addEventListener('click', () => {
+            const nombre = document.getElementById('nombre').value;
+            document.getElementById('resultado').innerText = `Hola, tu animal favorito es ${nombre} y es muy interesante!`;
+        });
+    </script>
 </body>
-<script src=".../js/animal.js"></script>
-</html>DOCTYPE 
+</html>

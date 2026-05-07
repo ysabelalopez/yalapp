@@ -1,51 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ejercicios 1 y 2</title>
-<link rel = "stylesheet" href=" ./css/pelicula.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Películas</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; }
+        h1 { text-align: center; color: #333; }
+        .genero-seccion { background: white; margin-bottom: 20px; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .genero-titulo { color: #0056b3; border-bottom: 2px solid #0056b3; padding-bottom: 10px; }
+        .paises-lista { display: flex; flex-wrap: wrap; gap: 15px; }
+        .pais-item { background: #e9ecef; padding: 10px; border-radius: 5px; width: 45%; }
+        .pais-nombre { font-weight: bold; color: #555; }
+        .peliculas-lista { list-style-type: none; padding: 0; }
+        .peliculas-lista li { padding: 5px 0; border-bottom: 1px solid #ddd; }
+    </style>
 </head>
 <body>
- <main>
-    <header>
-        <h1>Animal</h1>
-<p>Coloque el nombre de su animal favorito: <span id="nombre.animal"></span>span></span></p>
 
-    </header>
- </section>
-   </header>
-      <h2>Ejercicio2: Pelicula por genero y pais</h2>
-       <p>Coloque el nombre de la pelicula</p>
-   </header>
-   <body>
-    <table id="tabla-datos" border="1">
-        <thead>
-            <tr>
-                <th>Pelicula</th>
-                <th>Genero</th>
-                <th>Pais</th>
-            </tr>
-        </thead>
-    </table>
-   </body>
+<div class="container">
+    <h1>Catálogo de Películas por Género y País</h1>
 
-</main>
+    <!-- Sección de Género: Acción -->
+    <div class="genero-seccion">
+        <h2 class="genero-titulo">Acción</h2>
+        <div class="paises-lista">
+            <div class="pais-item">
+                <span class="pais-nombre">EE.UU.</span>
+                <ul class="peliculas-lista">
+                    <li>Acción Extrema (2023)</li>
+                    <li>Agente USA (2021)</li>
+                    <li>Mad Max: Fury Road (2015)</li>
+                    <li>Die Hard (1988)</li>
+                </ul>
+            </div>
+            <div class="pais-item">
+                <span class="pais-nombre">Corea del Sur</span>
+                <ul class="peliculas-lista">
+                    <li>Oldboy (2003)</li>
+                    <li>The Villainess (2017)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
-<script src=".../js/pelicula.js"></script>
-<script>
-    /*Recibo el animal desde url para almacenarlo en la variable animal */
-    const params = new URLSearchParams(window.Location.search);
-    const animal = params.get("animal");
+    <!-- Sección de Género: Comedia -->
+    <div class="genero-seccion">
+        <h2 class="genero-titulo">Comedia</h2>
+        <div class="paises-lista">
+            <div class="pais-item">
+                <span class="pais-nombre">México</span>
+                <ul class="peliculas-lista">
+                    <li>Risas Locas (2024)</li>
+                </ul>
+            </div>
+            <div class="pais-item">
+                <span class="pais-nombre">España</span>
+                <ul class="peliculas-lista">
+                    <li>Toc Toc (2017)</li>
+                    <li>Amanece, que no es poco (1989)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- Sección de Género: Drama -->
+    <div class="genero-seccion">
+        <h2 class="genero-titulo">Drama</h2>
+        <div class="paises-lista">
+            <div class="pais-item">
+                <span class="pais-nombre">España</span>
+                <ul class="peliculas-lista">
+                    <li>Dolor y Gloria (2019)</li>
+                    <li>Drama Profundo (2022)</li>
+                    <li>La sociedad de la nieve (2023)</li>
+                </ul>
+            </div>
+            <div class="pais-item">
+                <span class="pais-nombre">Francia</span>
+                <ul class="peliculas-lista">
+                    <li>Amélie (2001)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
-    if (animal) {
-        document.title = animal.charAt(0),toUpperCase() =animal.slice(1);
-        document.getElementById("titulo"),textContent = aanimal.toUpperCase();
-        document.getElementById("nombre.animal"),textContent = animal;
-    } else {
-        document.getElementById("titulo"),textContent ="Ningun animal";
-        document.getElementById("nombre.animal"),textContent = "Ningun animal";
-    }
-   
-</script>
+</div>
+
 </body>
 </html>
+

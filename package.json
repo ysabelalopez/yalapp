@@ -21,3 +21,9 @@
   },
   "keywords": []
 }
+[
+  { "titulo": "Matrix", "genero": "Accion", "pais": "USA" },
+  { "titulo": "Parasite", "genero": "Drama", "pais": "Corea" },
+  { "titulo": "El Secreto de sus Ojos", "genero": "Drama", "pais": "Argentina" },
+  { "titulo": "John Wick", "genero": "Accion", "pais": "USA" }
+]

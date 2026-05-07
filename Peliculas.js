@@ -1,26 +1,41 @@
-// app.js
-require('dotenv').config(); // Carga las variables del .env
+const peliculas = [
+    { titulo: "Acción Extrema", genero: "Acción", pais: "USA", año: 2023 },
+    { titulo: "Drama Profundo", genero: "Drama", pais: "España", año: 2022 },
+    { titulo: "Risas Locas", genero: "Comedia", pais: "México", año: 2024 },
+    { titulo: "Agente USA", genero: "Acción", pais: "USA", año: 2021 }
+];
 
-const express = require('express');
-const app = express();
+function mostrarPeliculas(data) {
+    const contenedor = document.getElementById("contenedorPeliculas");
+    contenedor.innerHTML = "";
+    
+    data.forEach(p => {
+        contenedor.innerHTML += `
+            <div class="pelicula-card">
+                <h3>${p.titulo}</h3>
+                <p><strong>Género:</strong> ${p.genero}</p>
+                <p><strong>País:</strong> ${p.pais}</p>
+                <p><strong>Año:</strong> ${p.año}</p>
+            </div>
+        `;
+    });
+}
 
-const PORT = process.env.PORT || 3127;
-const PREFERRED_GENRE = process.env.DEFAULT_GENRE;
-const PREFERRED_COUNTRY = process.env.DEFAULT_COUNTRY;
+function filtrar() {
+    const genero = document.getElementById("filtroGenero").value;
+    const pais = document.getElementById("filtroPais").value;
 
-// Ejemplo de uso en una ruta
-app.get('/peliculas', (req, res) => {
-  res.json({
-    mensaje: `Mostrando películas de ${PREFERRED_GENRE} de ${PREFERRED_COUNTRY}`,
-    filtros: {
-      genero: PREFERRED_GENRE,
-      pais: PREFERRED_COUNTRY,
-      minRating: process.env.MIN_RATING
-    }
-  });
-});
+    const filtradas = peliculas.filter(p => {
+        return (genero === "todos" || p.genero === genero) &&
+               (pais === "todos" || p.pais === pais);
+    });
 
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en puerto ${PORT}`);
-  console.log(`Clasificando por: ${PREFERRED_GENRE} - ${PREFERRED_COUNTRY}`);
-});
+    mostrarPeliculas(filtradas);
+}
+
+// Event Listeners
+document.getElementById("filtroGenero").addEventListener("change", filtrar);
+document.getElementById("filtroPais").addEventListener("change", filtrar);
+
+// Carga inicial
+mostrarPeliculas(peliculas);
