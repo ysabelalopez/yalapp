@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejercicios 1 y 2</title>
+<link rel = "stylesheet" href=" ./css/pelicula.css">
+</head>
+<body>
+ <main>
+    <header>
+        <h1>Animal</h1>
+<p>Coloque el nombre de su animal favorito: <span id="nombre.animal"></span>span></span></p>
+
+    </header>
+ </section>
+   </header>
+      <h2>Ejercicio2: Pelicula por genero y pais</h2>
+       <p>Coloque el nombre de la pelicula</p>
+   </header>
+   <body>
+    <table id="tabla-datos" border="1">
+        <thead>
+            <tr>
+                <th>Pelicula</th>
+                <th>Genero</th>
+                <th>Pais</th>
+            </tr>
+        </thead>
+    </table>
+   </body>
+
+</main>
+
+<script src=".../js/pelicula.js"></script>
+<script>
+    /*Recibo el animal desde url para almacenarlo en la variable animal */
+    const params = new URLSearchParams(window.Location.search);
+    const animal = params.get("animal");
+
+    if (animal) {
+        document.title = animal.charAt(0),toUpperCase() =animal.slice(1);
+        document.getElementById("titulo"),textContent = aanimal.toUpperCase();
+        document.getElementById("nombre.animal"),textContent = animal;
+    } else {
+        document.getElementById("titulo"),textContent ="Ningun animal";
+        document.getElementById("nombre.animal"),textContent = "Ningun animal";
+    }
+   
+</script>
+</body>
+</html>
